@@ -1,59 +1,156 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏭 Depo Yönetim API (Laravel Test Projesi)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Bu proje, **Laravel 12** tabanlı örnek bir **depo yönetim sistemi API’sidir.**  
+Amaç, stok yönetimi, ürün talepleri, depolar arası transferler ve JWT tabanlı kimlik doğrulama süreçlerini örnek bir mimari üzerinde göstermektir.  
+Ayrıca proje, **otomatik API dokümantasyonu (rakutentech/laravel-request-docs)** desteğiyle birlikte gelir.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Özellikler
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- 🔐 **JWT Authentication** (Tymon JWT Auth)
+- 🏪 **Depolar arası stok transferi**
+- 📦 **Ürün talepleri oluşturma ve onay süreci**
+- 🧱 **Eloquent ORM ile ilişkisel yapı**
+- 📘 **Otomatik API dokümantasyonu**  
+  (`rakutentech/laravel-request-docs` paketi ile `api.json` dosyası oluşturur)
+- 🧾 **Swagger/OpenAPI export desteği**
+- 🧰 **Katmanlı yapı (Repository + Service Pattern)**
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🧩 Teknolojiler
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+| Katman | Teknoloji / Paket |
+|--------|--------------------|
+| Framework | Laravel 12 |
+| Auth | `tymon/jwt-auth` |
+| ORM | Eloquent |
+| Log | `spatie/laravel-http-logger` |
+| Docs | `rakutentech/laravel-request-docs` |
+| PHP | ^8.3 |
+| Database | MySQL |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## ⚙️ Kurulum
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 1️⃣ Depoyu klonla
+```bash
+git clone https://github.com/<kullanici-adin>/depo-yonetim-test.git
+cd depo-yonetim-test
+2️⃣ Bağımlılıkları yükle
+bash
+Kodu kopyala
+composer install
+3️⃣ Ortam dosyasını ayarla
+bash
+Kodu kopyala
+cp .env.example .env
+php artisan key:generate
+.env içinde veritabanı ayarlarını yap:
 
-### Premium Partners
+env
+Kodu kopyala
+DB_DATABASE=depo
+DB_USERNAME=root
+DB_PASSWORD=
+4️⃣ JWT Secret oluştur
+bash
+Kodu kopyala
+php artisan jwt:secret
+5️⃣ Migrasyonları çalıştır
+bash
+Kodu kopyala
+php artisan migrate
+6️⃣ Sunucuyu başlat
+bash
+Kodu kopyala
+php artisan serve
+Artık API şu adreste çalışır:
+http://127.0.0.1:8000
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+🧾 API Dokümantasyonu
+🔹 Otomatik oluşturma
+bash
+Kodu kopyala
+php artisan laravel-request-docs:export
+Bu komut api.json dosyasını üretir:
+📁 C:\xampp\htdocs\depo-yönetim\api.json
 
-## Contributing
+🔹 Swagger’da görüntüleme
+https://editor.swagger.io adresine git
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+api.json dosyasını içe aktar
 
-## Code of Conduct
+Tüm endpoint’leri (ör. /api/products, /api/stocks/attempt-purchase, /api/v1/auth/login) görsel arayüzde test et
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+🔐 Kimlik Doğrulama (JWT)
+Login endpoint:
 
-## Security Vulnerabilities
+bash
+Kodu kopyala
+POST /api/v1/auth/login
+Body:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+json
+Kodu kopyala
+{
+  "email": "user@example.com",
+  "password": "secret"
+}
+Response:
 
-## License
+json
+Kodu kopyala
+{
+  "success": true,
+  "token": "eyJ0eXAiOiJKV1QiLCJhbGci..."
+}
+Yetkili isteklerde Header:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+makefile
+Kodu kopyala
+Authorization: Bearer <token>
+🧠 Mimari Yapı
+Kodu kopyala
+app/
+ ┣ Repositories/
+ ┃ ┣ Interfaces/
+ ┃ ┗ Eloquent/
+ ┣ Services/
+ ┃ ┣ Interfaces/
+ ┃ ┗ Implementations/
+ ┣ Models/
+ ┣ Http/
+ ┃ ┣ Controllers/
+ ┃ ┗ Requests/
+Repository: Veritabanı işlemlerini soyutlar
+
+Service: İş kuralları ve transaction yönetimi
+
+Controller: HTTP endpoint’lerini yönetir
+
+Eloquent ORM: Model ilişkilerini yönetir (belongsTo, hasMany, pivot)
+
+🧩 Örnek Akış
+Ürün Talebi Oluşturma:
+
+bash
+Kodu kopyala
+POST /api/product-requests
+{
+  "product_id": 12,
+  "from_warehouse_id": 2,
+  "quantity": 5
+}
+Merkez tarafından onaylama:
+
+bash
+Kodu kopyala
+PUT /api/product-requests/{id}/approve
+Bu işlem merkez stoğundan düşer ve ilgili depoya aktarır.
+
+🧱 Geliştirici Bilgisi
+👩‍💻 Geliştirici:
+Esma Polat
